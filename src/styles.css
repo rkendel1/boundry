@@ -59,6 +59,18 @@ p { margin: 0; }
 .prose p + p { margin-top: 1em; }
 .prose { max-width: 40em; color: var(--ink-2); }
 
+/* Guides: long-form text with code and tables. */
+.prose h2 { margin: 2em 0 .6em; font-size: clamp(24px, 2.4vw, 30px); }
+.prose h2:first-child { margin-top: 0; }
+.prose ul, .prose ol { margin: 1em 0; padding-left: 1.3em; display: grid; gap: .5em; }
+.prose p + .table-wrap, .prose p + pre, .prose pre + p, .prose .table-wrap + p, .prose ul + p, .prose ol + p { margin-top: 1.2em; }
+.prose a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.wrap > pre, .prose pre { margin: 0; padding: 16px 18px; background: var(--surface-2); border: 1px solid var(--line); overflow-x: auto; font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+.wrap.prose { max-width: 48em; margin-inline: auto; }
+.wrap > pre + h3, .wrap > ul + h3, .wrap > ul + p, .wrap > .table-wrap + h2, .wrap > h3 + ul { margin-top: 1.4em; }
+.wrap > h3 + ul { margin-top: .6em; }
+.table-wrap caption { padding: 14px 20px; text-align: left; }
+
 /* ---------- Layout ---------- */
 .section { padding: clamp(64px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
 .section:first-of-type { border-top: 0; }

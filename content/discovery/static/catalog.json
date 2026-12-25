@@ -1,0 +1,2196 @@
+{
+  "schema": "boundry.catalog/1",
+  "description": "Every published Boundry product and component: what it does, how each statement is backed, its limits, and how to start. Statements were checked against product code, tests or published documentation; status values are defined in statusMeanings.",
+  "evidenceCheckedOn": "2026-12-25",
+  "company": {
+    "id": "boundry",
+    "name": "Boundry",
+    "url": "https://www.boundry.company/",
+    "description": "Boundry builds infrastructure for applications that people and AI agents both use and operate: FeltDB for application state, AppPort for capabilities and operational services, and FeltKit, the integrated product built on them.",
+    "contact": "hello@boundry.company"
+  },
+  "statusMeanings": {
+    "tested": "Implemented, and an automated test in the product exercises it.",
+    "implemented": "The code exists. No automated test is cited for it here.",
+    "partial": "Some of it works; the text says which part.",
+    "planned": "Intended, not available.",
+    "unsupported": "Not offered."
+  },
+  "products": [
+    {
+      "id": "boundry:feltkit",
+      "name": "FeltKit",
+      "kind": "product",
+      "category": "Integrated product",
+      "status": "preview",
+      "summary": "Product one: a preassembled application stack that agents can operate, built on FeltDB and AppPort. Go from zero to a deployed application in minutes, with a studio to configure and maintain it, not just develop it.",
+      "page": "https://www.boundry.company/products/feltkit/",
+      "website": "https://www.getfeltkit.com",
+      "audience": [
+        "TypeScript developers starting a full-stack application who want data, API, live queries and authorization already connected",
+        "Teams whose application must be used by AI agents as well as people, under the same rules",
+        "Developers who work with coding agents and want changes verified and approved before they are applied",
+        "Developers who want to deploy the application on infrastructure they choose"
+      ],
+      "problems": [
+        "How do I let an AI agent use my application over MCP without giving it full access?",
+        "How do I require a person's approval before an AI agent performs an action?",
+        "How do I build a TypeScript app whose React screens update when data changes?",
+        "How do I keep each customer's records separate in a multi-tenant app?",
+        "How do I start an app with a database, sign-in, roles, files and background jobs already connected?",
+        "How do I send a notification only if the database change was committed?"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "create-feltkit",
+          "purpose": "Creates a FeltKit application",
+          "url": "https://www.npmjs.com/package/create-feltkit"
+        },
+        {
+          "registry": "npm",
+          "name": "@feltdb/feltkit",
+          "purpose": "SDK, runtime, CLI and dashboard",
+          "url": "https://www.npmjs.com/package/@feltdb/feltkit"
+        }
+      ],
+      "install": "npm create feltkit@latest my-app",
+      "onboarding": [
+        "npm create feltkit@latest my-app",
+        "cd my-app",
+        "npm install",
+        "npm run dev",
+        "npm test",
+        "npx feltkit inspect",
+        "npx feltkit session create --id triage-bot --type agent --role agent"
+      ],
+      "requirements": [
+        "Node.js 26 or newer, and npm",
+        "People sign in to the application and act under the roles it declares",
+        "An agent needs its own session, sent as a bearer token to /mcp or /appport, and can call only what its role allows",
+        "The default starter's built-in agent also needs Docker and a model provider API key",
+        "Running on a FeltDB server needs FELTDB_URL and FELTDB_TOKEN; Managed FeltDB also needs FELTDB_APPLICATION_ID",
+        "Studio in production is enabled by the operator with an operator key"
+      ],
+      "capabilities": [
+        {
+          "id": "boundry:feltkit/one-function-every-interface",
+          "topic": "authorization",
+          "statement": "Application functions are written once in TypeScript, and the same roles and authorization rules are applied whether they are called over the HTTP API, AppPort or MCP.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#one-function-every-interface",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.getfeltkit.com",
+              "url": "https://www.getfeltkit.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltkit/mcp-agent-access",
+          "topic": "mcp",
+          "statement": "A FeltKit application serves an MCP endpoint where an agent with its own session sees only the tools its role allows, and a direct call to a hidden tool is still checked and refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#mcp-agent-access",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.getfeltkit.com",
+              "url": "https://www.getfeltkit.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltkit/approval-required",
+          "topic": "agents",
+          "statement": "A mutation can be marked as requiring approval: an agent cannot run it directly on any interface, and it runs only after a permitted person approves the proposed action.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#approval-required",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.getfeltkit.com",
+              "url": "https://www.getfeltkit.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltkit/atomic-mutations",
+          "topic": "transactions",
+          "statement": "A mutation commits all of its FeltDB writes or none, and when two mutations read and change the same record at once, only one of the conflicting commits is accepted.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#atomic-mutations",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/live-queries",
+          "topic": "reactivity",
+          "statement": "A watched query runs again when data it read changes, whoever made the change, and on local state a write re-runs only the queries whose conditions it touches.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#live-queries",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.getfeltkit.com",
+              "url": "https://www.getfeltkit.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltkit/tenant-isolation",
+          "topic": "multi-tenancy",
+          "statement": "Collections can be scoped to a workspace, so reads, queries, updates and deletes reach only the caller's workspace; in the published 0.6.14, unique constraints and references are not yet limited to one workspace.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/feltkit/#tenant-isolation",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/accounts-sign-in",
+          "topic": "identity",
+          "statement": "Built-in accounts support e-mail and password, e-mailed sign-in links, OpenID Connect providers, address verification and password reset.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#accounts-sign-in",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/schema-migrations",
+          "topic": "schema",
+          "statement": "A schema change that existing records do not satisfy is refused until a migration fills in the data, and the previous schema and data stay usable.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#schema-migrations",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/after-commit-effects",
+          "topic": "background work",
+          "statement": "A mutation can queue a notification that is sent only if the mutation commits, and one left pending by a stopped process is picked up later by the application's worker.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#after-commit-effects",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/built-in-services",
+          "topic": "services",
+          "statement": "An application can enable built-in files, notifications, configuration, API keys, webhooks, jobs, schedules and model selection; schedules are included but not exercised end to end by the tests.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/feltkit/#built-in-services",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.getfeltkit.com",
+              "url": "https://www.getfeltkit.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltkit/backup-restore",
+          "topic": "backup",
+          "statement": "For an application on local FeltDB state, FeltKit can create and verify a backup and restore it into a fresh environment.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#backup-restore",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/deployment-artifacts",
+          "topic": "deployment",
+          "statement": "The deploy command builds the app, checks that the production build starts, and writes an artifact for a container, Managed FeltDB or a self-hosted FeltDB server; the artifact refuses to start if its state would be stored elsewhere.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#deployment-artifacts",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.getfeltkit.com",
+              "url": "https://www.getfeltkit.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltkit/coding-agent-changes",
+          "topic": "agents",
+          "statement": "A coding agent can propose and verify a change to a FeltKit project through an API, and the change is applied only after a person approves it, with a receipt that records what was deployed.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltkit/#coding-agent-changes",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/native-apps-preview",
+          "topic": "native apps",
+          "statement": "Preview: FeltKit can generate and compile iOS and Android projects that use the same application functions; running them on a real device has not been verified.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/feltkit/#native-apps-preview",
+          "evidence": []
+        }
+      ],
+      "limitations": [
+        {
+          "id": "boundry:feltkit/single-host-local-state",
+          "statement": "Local FeltDB state is limited to a single host, with one FeltKit process per environment; running several application instances needs a FeltDB server or Managed FeltDB.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/operations-are-yours",
+          "statement": "FeltKit does not operate a hosting service; hosting, TLS, rate limiting, monitoring and high availability are the responsibility of whoever runs the application.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/backup-local-state-only",
+          "statement": "FeltKit's backup commands cover local FeltDB state only; there is no per-application backup for a FeltDB server or Managed FeltDB.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/no-external-atomicity",
+          "statement": "A mutation is atomic within FeltDB only; nothing is atomic across FeltDB and an external system.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/no-agent-planner",
+          "statement": "FeltKit's own agent has no planner: it runs playbooks, single model decisions among offered options, or actions proposed by an external coding agent.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltkit/managed-signed-in-changes",
+          "statement": "FeltKit is pre-1.0. In the published 0.6.14, a change made by a signed-in user is refused when the application's state is on Managed FeltDB; a fix is written but not yet released.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.getfeltkit.com",
+              "url": "https://www.getfeltkit.com/"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "Convex",
+          "when": "You want a hosted reactive TypeScript backend operated for you."
+        },
+        {
+          "name": "Supabase",
+          "when": "You want a hosted Postgres database with SQL, authentication and storage."
+        },
+        {
+          "name": "Next.js with PostgreSQL",
+          "when": "You want a widely used stack with SQL and are willing to choose and connect the parts yourself."
+        },
+        {
+          "name": "Django or Ruby on Rails",
+          "when": "Your team works in Python or Ruby, or needs a long-established framework with a large package ecosystem."
+        }
+      ],
+      "worksWith": [
+        {
+          "id": "boundry:feltdb",
+          "how": "Application state, integrated into the developer workflow."
+        },
+        {
+          "id": "boundry:appport",
+          "how": "Developers define, register and operate capabilities."
+        },
+        {
+          "id": "boundry:appport-services",
+          "how": "Services are available as part of the developer experience."
+        },
+        {
+          "id": "boundry:appboundry",
+          "how": "Builds, verifies, packages and deploys artifacts."
+        }
+      ],
+      "usableAlone": [
+        "FeltKit is a developer platform with its own workflow and developer experience.",
+        "Its full value comes from composing the underlying products rather than reimplementing them."
+      ]
+    },
+    {
+      "id": "boundry:feltdb",
+      "name": "FeltDB",
+      "kind": "product",
+      "category": "Application state",
+      "status": "preview",
+      "summary": "Durable state for applications and agents: atomic transactions, safe concurrency and reactive collections, with one API from the browser to Managed FeltDB, so application code does not change when the deployment does.",
+      "page": "https://www.boundry.company/products/feltdb/",
+      "website": "https://www.feltdb.com",
+      "audience": [
+        "JavaScript and TypeScript developers who need durable application state in Node.js or the browser",
+        "Teams building agents or background workers that must resume from committed state after a crash",
+        "Backend developers who need conditional writes and multi-record transactions without writing their own locking",
+        "Operators who want to run the same state store on their own server"
+      ],
+      "problems": [
+        "How do I stop two workers from overwriting each other's changes to the same record?",
+        "How do I change several records together so a crash never leaves half of the change?",
+        "How do I retry a write after a timeout without applying it twice?",
+        "How can an AI agent resume a task after its process crashes?",
+        "How do I store durable state in a Node.js app without running a database server?",
+        "How do I use the same database API in the browser with IndexedDB and on a server?"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@feltdb/core",
+          "purpose": "The database: browser, local and server runtimes",
+          "url": "https://www.npmjs.com/package/@feltdb/core"
+        },
+        {
+          "registry": "npm",
+          "name": "@feltdb/studio",
+          "purpose": "Developer interface and observability",
+          "url": "https://www.npmjs.com/package/@feltdb/studio"
+        }
+      ],
+      "install": "npm install @feltdb/core",
+      "onboarding": [
+        "npm install @feltdb/core",
+        "npx --yes create-feltdb@latest my-app"
+      ],
+      "requirements": [
+        "Node.js 24 or newer, or a modern browser",
+        "No account or credential for the in-memory, local file and browser runtimes",
+        "A FeltDB server that requires authentication, and Managed FeltDB, need an API key sent from server-side code; a FeltDB key must never reach a browser",
+        "Managed FeltDB runtime key, minimal scopes: application:read, application:revision:read, state:read, state:write (add events:read to subscribe to changes)",
+        "Managed FeltDB needs a feltdb.com account, and a separate control key to publish and promote contracts; the control key never belongs in the running application"
+      ],
+      "capabilities": [
+        {
+          "id": "boundry:feltdb/conditional-writes",
+          "topic": "concurrency",
+          "statement": "Every record carries a version, and a write can be made conditional on the version that was read; when two writers hold the same version, one succeeds and the other is refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#conditional-writes",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@feltdb/core on npm",
+              "url": "https://www.npmjs.com/package/@feltdb/core"
+            },
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/atomic-transactions",
+          "topic": "transactions",
+          "statement": "A transaction can change records in several collections as one unit: a refused transaction writes nothing, and after a crash of the process a transaction is present whole or not at all.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#atomic-transactions",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/durable-acknowledgement",
+          "topic": "durability",
+          "statement": "On the Node.js file store and the FeltDB server, a write that was acknowledged survives the process being killed and is there when the store is reopened.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#durable-acknowledgement",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@feltdb/core on npm",
+              "url": "https://www.npmjs.com/package/@feltdb/core"
+            },
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/idempotent-transactions",
+          "topic": "idempotency",
+          "statement": "A transaction can carry an id: repeating the same request returns the original commit as a duplicate and applies nothing, and reusing the id for a different request is refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#idempotent-transactions",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/bounded-queries",
+          "topic": "queries",
+          "statement": "Queries on a collection require a limit from 1 to 1,000 and return a cursor when more records follow, and the query plan reports when a scan was used instead of an index.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#bounded-queries",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@feltdb/core on npm",
+              "url": "https://www.npmjs.com/package/@feltdb/core"
+            },
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/one-api-several-runtimes",
+          "topic": "runtimes",
+          "statement": "The same collection, query and transaction calls run in memory, on a local directory in Node.js, in the browser on IndexedDB, and against a FeltDB server; a runtime that does not support an operation refuses it with an error.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#one-api-several-runtimes",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@feltdb/core on npm",
+              "url": "https://www.npmjs.com/package/@feltdb/core"
+            },
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/state-contracts",
+          "topic": "schema",
+          "statement": "Experimental: an application can declare its collections, fields, references and unique constraints in a contract, and FeltDB checks writes against it, including writes from another process sharing the store.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#state-contracts",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@feltdb/core on npm",
+              "url": "https://www.npmjs.com/package/@feltdb/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/collection-subscriptions",
+          "topic": "reactivity",
+          "statement": "Code can subscribe to a collection and is called with its records after each committed insert, update or delete, including changes made inside a transaction.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#collection-subscriptions",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@feltdb/core on npm",
+              "url": "https://www.npmjs.com/package/@feltdb/core"
+            },
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/agent-state",
+          "topic": "agents",
+          "statement": "Experimental: agent state stores tasks, checkpoints and handoffs as FeltDB records, so a new process can recover the last committed checkpoint after a crash and only one claimant can take over a handoff.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#agent-state",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/self-hosted-key-isolation",
+          "topic": "authorization",
+          "statement": "The self-hosted FeltDB server can require API keys, and a key bound to one application cannot read or write another application's records or those of another tenant.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#self-hosted-key-isolation",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltdb/server-backup-restore",
+          "topic": "backup",
+          "statement": "The self-hosted server has commands to back up, verify and restore a whole server, and a damaged or incomplete backup is refused by both verify and restore.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#server-backup-restore",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com/docs/backup-restore",
+              "url": "https://www.feltdb.com/docs/backup-restore"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/managed-service",
+          "topic": "hosting",
+          "statement": "Managed FeltDB is a hosted service that an application reaches with a URL, a key and an application id after publishing its contract; recovery after a restart of the hosted service has not been verified.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/feltdb/#managed-service",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com/docs/managed-production",
+              "url": "https://www.feltdb.com/docs/managed-production"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/text-and-vector-search",
+          "topic": "search",
+          "statement": "Experimental: the in-memory and Node.js file runtimes support text search on collection fields and exact cosine vector search; a FeltDB server refuses both.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/feltdb/#text-and-vector-search",
+          "evidence": []
+        },
+        {
+          "id": "boundry:feltdb/mcp-server",
+          "topic": "mcp",
+          "statement": "FeltDB does not provide an MCP server or agent tool manifest of its own; its server publishes an OpenAPI description, and FeltKit adds agent access over MCP for applications built on FeltDB.",
+          "status": "unsupported",
+          "url": "https://www.boundry.company/products/feltdb/#mcp-server",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "id": "boundry:feltdb/power-loss-unproven",
+          "statement": "Durability through a power loss or operating system crash has not been proven; the documented recovery guarantee covers the process being killed.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com",
+              "url": "https://www.feltdb.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/no-exactly-once-execution",
+          "statement": "FeltDB does not provide exactly-once execution: it applies a commit at most once per transaction id, but it cannot make an outside effect such as an email or payment happen once.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com/docs/guarantees",
+              "url": "https://www.feltdb.com/docs/guarantees"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/no-cross-store-transactions",
+          "statement": "Transactions do not span more than one store, and a transaction does not offer a read snapshot across several collections.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com/docs/guarantees",
+              "url": "https://www.feltdb.com/docs/guarantees"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/managed-no-developer-backup",
+          "statement": "Managed FeltDB has no developer-facing backup download or restore API.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com/docs/managed-production",
+              "url": "https://www.feltdb.com/docs/managed-production"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/capacity-not-characterized",
+          "statement": "The largest collection or store that a single server can hold has not been measured.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com/docs/capacity-limits",
+              "url": "https://www.feltdb.com/docs/capacity-limits"
+            }
+          ]
+        },
+        {
+          "id": "boundry:feltdb/no-at-rest-encryption",
+          "statement": "FeltDB does not encrypt stored data at rest itself; configurable at-rest encryption is listed as roadmap work.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.feltdb.com/docs/security-model",
+              "url": "https://www.feltdb.com/docs/security-model"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "PostgreSQL",
+          "when": "You need SQL, joins, ad hoc reporting, or its established replication, backup and hosting options."
+        },
+        {
+          "name": "SQLite",
+          "when": "You want an embedded database file with SQL that can be used from many programming languages."
+        },
+        {
+          "name": "Temporal",
+          "when": "You need a system that executes and retries long-running workflows, rather than a store that records their state."
+        },
+        {
+          "name": "Redis",
+          "when": "You mainly need a cache, a queue or short-lived shared data."
+        }
+      ],
+      "worksWith": [
+        {
+          "id": "boundry:appport",
+          "how": "Capabilities read and change durable application state."
+        },
+        {
+          "id": "boundry:authboundry",
+          "how": "Authorization governs who can access or change it."
+        },
+        {
+          "id": "boundry:appboundry",
+          "how": "Deployment and execution lifecycle records."
+        },
+        {
+          "id": "boundry:resolver",
+          "how": "Durable records can establish configuration and reference state."
+        },
+        {
+          "id": "boundry:feltkit",
+          "how": "Gives developers an integrated way to use it."
+        }
+      ],
+      "usableAlone": [
+        "FeltDB can be used as a durable state and transaction system without FeltKit, AppPort, Resolver or AppBoundry.",
+        "A developer can build an application around FeltDB directly."
+      ]
+    },
+    {
+      "id": "boundry:appport",
+      "name": "AppPort",
+      "kind": "product",
+      "category": "Capabilities and services",
+      "status": "preview",
+      "summary": "Capabilities as contracts: discoverable, governed and reusable across applications, agents and technologies, together with the operational services applications need: files, notifications, configuration, jobs and webhooks.",
+      "page": "https://www.boundry.company/products/appport/",
+      "website": null,
+      "audience": [
+        "Developers who want other applications and AI agents to call their application through declared, permission-checked operations",
+        "Teams that serve the same application operations over HTTP, WebSocket and MCP",
+        "Platform engineers who need machine-readable contracts between applications"
+      ],
+      "problems": [
+        "How do I let AI agents call my application's functions without bypassing its permissions?",
+        "How do I expose an existing application's operations as MCP tools without writing a second tool list?",
+        "How can another program discover what my application can do, with input and output schemas?",
+        "How do I make API calls safe to retry when a request may already have run?",
+        "How do I offer the same operations over HTTP, WebSocket and in-process calls without rewriting handlers?",
+        "How do I replace the service behind an operation without changing the applications that call it?"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@appport/core",
+          "purpose": "Capability runtime: registry, dispatcher, events, streams",
+          "url": "https://www.npmjs.com/package/@appport/core"
+        },
+        {
+          "registry": "npm",
+          "name": "@appport/services",
+          "purpose": "API keys, webhooks, jobs and secrets",
+          "url": "https://www.npmjs.com/package/@appport/services"
+        },
+        {
+          "registry": "npm",
+          "name": "appport",
+          "purpose": "Command line interface",
+          "url": "https://www.npmjs.com/package/appport"
+        }
+      ],
+      "install": "npm install @appport/core",
+      "onboarding": [
+        "cd your-application",
+        "npm install @appport/sdk",
+        "npm install --save-dev appport",
+        "npx appport contract init",
+        "npx appport add",
+        "npx appport validate"
+      ],
+      "requirements": [
+        "Node.js 24 or later for @appport/core, @appport/sdk and @appport/mcp",
+        "Each capability declares the permissions it needs; the application supplies an authorizer that decides whether a caller holds them",
+        "The host authenticates callers and passes an AppPort session or principal; without one, only capabilities that require no permission run",
+        "For MCP, a context function that verifies the client's credential and returns the caller's session or principal"
+      ],
+      "capabilities": [
+        {
+          "id": "boundry:appport/capability-manifest",
+          "topic": "discovery",
+          "statement": "An AppPort application publishes a manifest listing its capabilities, each with a name, version, required permissions and JSON input and output schemas. The manifest contains no handler code.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#capability-manifest",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/same-behaviour-across-transports",
+          "topic": "transports",
+          "statement": "The same capabilities can be served over HTTP, WebSocket and in-process calls. One shared conformance suite, covering authorization, events, streams, cancellation and idempotent replay, runs against each of the three.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#same-behaviour-across-transports",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "appport on npm",
+              "url": "https://www.npmjs.com/package/appport"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/desktop-and-mobile-adapters",
+          "topic": "transports",
+          "statement": "Adapters exist for Electron, Tauri and React Native. They are tested in Node.js, the desktop ones against stand-ins for the platform's IPC, and not inside real desktop or mobile applications.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/appport/#desktop-and-mobile-adapters",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/mobile on npm",
+              "url": "https://www.npmjs.com/package/@appport/mobile"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/open-wire-protocol",
+          "topic": "interoperability",
+          "statement": "The wire protocol is specified separately from the TypeScript packages. A test client written only from the specification discovers an application, calls a capability and consumes streams and events without importing AppPort code.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#open-wire-protocol",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "appboundry.com",
+              "url": "https://appboundry.com/"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/python-example-server",
+          "topic": "interoperability",
+          "statement": "The repository includes an example AppPort HTTP server in Python that uses only the standard library, and continuous integration calls it with a separate client. It is an example, not a published Python package.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#python-example-server",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appport/authorization-before-execution",
+          "topic": "authorization",
+          "statement": "AppPort asks the application's authorizer before a handler runs, on every transport. A capability that declares permissions does not run when no authorizer is configured.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#authorization-before-execution",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/idempotent-retries",
+          "topic": "reliability",
+          "statement": "For a capability that declares idempotency support, repeating a request with the same key returns the recorded response without running the handler again. The same key with a different payload is refused as a conflict.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#idempotent-retries",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/unknown-outcome-after-crash",
+          "topic": "reliability",
+          "statement": "If a process stops after a keyed request started but before its result was recorded, a retry is answered as 'outcome unknown' and the handler is not run again, provided the idempotency store outlives the process.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#unknown-outcome-after-crash",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/authorized-events",
+          "topic": "events",
+          "statement": "Applications can publish typed events that clients subscribe to. Permission is checked when a client subscribes and again at each delivery, and scoped events reach only subscriptions to that scope.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#authorized-events",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appport/streaming-responses",
+          "topic": "streaming",
+          "statement": "A capability can return a stream of results that arrive in order, and the caller can cancel it.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#streaming-responses",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/mcp-tools",
+          "topic": "mcp",
+          "statement": "The @appport/mcp package serves an AppPort application's request capabilities as MCP tools, using the official MCP SDK. The tool list is derived from the application's manifest, not maintained separately.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#mcp-tools",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/mcp on npm",
+              "url": "https://www.npmjs.com/package/@appport/mcp"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/mcp-keeps-authorization",
+          "topic": "mcp",
+          "statement": "MCP tool calls go through the application's own validation and authorization. The host application supplies the caller's identity; an MCP client cannot set identity or permissions through tool arguments or metadata.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#mcp-keeps-authorization",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/mcp on npm",
+              "url": "https://www.npmjs.com/package/@appport/mcp"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/discovery-refuses-redirects",
+          "topic": "security",
+          "statement": "By default the TypeScript SDK refuses redirects and transport endpoints on another origin while connecting to an application, so the session identifier is not sent there.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#discovery-refuses-redirects",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/sdk on npm",
+              "url": "https://www.npmjs.com/package/@appport/sdk"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/provider-handover",
+          "topic": "lifecycle",
+          "statement": "The application registry can replace the active provider of a capability with a prepared one in a single conditional write. A binding issued for the old provider is refused before it executes.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport/#provider-handover",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "id": "boundry:appport/events-are-at-most-once",
+          "statement": "Events are delivered at most once by default. AppPort does not provide durable event delivery.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/no-identity-provider",
+          "statement": "AppPort does not authenticate users or issue identities. The host application verifies the caller and passes the session or principal in.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/mcp on npm",
+              "url": "https://www.npmjs.com/package/@appport/mcp"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/durable-stores-not-included",
+          "statement": "The core package ships in-memory stores only. An application that needs idempotency records or application registrations to survive a restart must supply its own durable store.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/core on npm",
+              "url": "https://www.npmjs.com/package/@appport/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/typescript-packages-only",
+          "statement": "The published packages are TypeScript for Node.js 24 or later. There is no published SDK for Python, Go, Rust or other languages; those would implement the protocol from its specification.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/sdk on npm",
+              "url": "https://www.npmjs.com/package/@appport/sdk"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/discovery-is-not-trust",
+          "statement": "Discovering an application does not establish that its publisher is trusted, that the caller is authorized or that an operation was approved. AppPort defines no signature for application manifests.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/sdk on npm",
+              "url": "https://www.npmjs.com/package/@appport/sdk"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport/mcp-scope",
+          "statement": "The MCP adapter works for AppPort applications, not arbitrary APIs, and does not expose streaming capabilities or capabilities whose input is not an object.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/mcp on npm",
+              "url": "https://www.npmjs.com/package/@appport/mcp"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "Model Context Protocol SDK",
+          "when": "You only need to offer tools to MCP clients and no other program calls the same operations."
+        },
+        {
+          "name": "OpenAPI",
+          "when": "You already have an HTTP API and want to document it or generate clients and server stubs in many languages."
+        },
+        {
+          "name": "gRPC",
+          "when": "You need generated clients and servers in many languages and a binary protocol between your own services."
+        },
+        {
+          "name": "tRPC",
+          "when": "The client and server are both TypeScript in one codebase and no other application needs a published contract."
+        }
+      ],
+      "worksWith": [
+        {
+          "id": "boundry:feltdb",
+          "how": "Capabilities operate on authoritative application state."
+        },
+        {
+          "id": "boundry:authboundry",
+          "how": "Capability execution is subject to authority."
+        },
+        {
+          "id": "boundry:appport-services",
+          "how": "Services are exposed as reusable capabilities."
+        },
+        {
+          "id": "boundry:resolver",
+          "how": "Capabilities can use dynamically resolved dependencies."
+        },
+        {
+          "id": "boundry:feltkit",
+          "how": "Developers define, register and operate application capabilities."
+        }
+      ],
+      "usableAlone": [
+        "An existing application can expose its functionality through AppPort without being built with FeltKit.",
+        "An agent can discover and invoke capabilities without understanding the application's internal implementation."
+      ]
+    },
+    {
+      "id": "boundry:appboundry",
+      "name": "AppBoundry",
+      "kind": "product",
+      "category": "Application boundaries",
+      "status": "in-development",
+      "summary": "Runs portable application artifacts inside a controlled boundary, reaching state and capabilities only through controlled interfaces.",
+      "page": "https://www.boundry.company/products/appboundry/",
+      "website": "https://appboundry.com",
+      "audience": [
+        "Developers who want to run an application as one portable artifact on their own server",
+        "Platform engineers who run application code they did not write and want it confined to declared permissions",
+        "FeltKit users deploying their applications"
+      ],
+      "problems": [
+        "How do I run application code without giving it access to files, the network or environment variables?",
+        "How do I self-host a full application, with its data, from a single folder?",
+        "How do I upgrade an application's database schema without breaking the version that is running?",
+        "How do I limit which external services an application can call, and keep the credentials out of its code?",
+        "How do I give AI agents MCP access to a self-hosted application under each user's permissions?"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@appport/appboundry",
+          "purpose": "Build, verify and run AppBoundry applications",
+          "url": "https://www.npmjs.com/package/@appport/appboundry"
+        }
+      ],
+      "install": "npm install @appport/appboundry",
+      "onboarding": [
+        "npm install @appport/appboundry",
+        "npx @appport/appboundry@^1.5.0 run my-app.app --state ./state",
+        "npx @appport/appboundry test",
+        "npx @appport/appboundry build",
+        "npx @appport/appboundry verify"
+      ],
+      "requirements": [
+        "The operating-system account that owns the state directory is the trust root: it can bootstrap, administer and read the data",
+        "An operator token for remote administration; operators are separate from application users",
+        "A user session, with roles declared in the artifact's manifest, for the application, AppPort and MCP endpoints",
+        "Operator grants for each outbound network destination and its credential",
+        "For Managed FeltDB, a data key for that application environment in FELTDB_TOKEN",
+        "The package declares Node.js 20 or later, but its @appport/services dependency declares Node.js 26 or later"
+      ],
+      "capabilities": [
+        {
+          "id": "boundry:appboundry/run-verified-artifact",
+          "topic": "runtime",
+          "statement": "Runs an application from one artifact folder holding a manifest, a WebAssembly module and frontend files. Every file is checked against the hashes in the manifest first, and a changed or undeclared file is refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#run-verified-artifact",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/wasm-isolation",
+          "topic": "isolation",
+          "statement": "Application code runs as a WebAssembly module with no imports. It has no direct access to files, the network, processes or environment variables, and can reach only the data collections its manifest declares.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#wasm-isolation",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/execution-limits",
+          "topic": "isolation",
+          "statement": "Stops an application function that runs past its time limit, discards the data changes it had buffered, and keeps serving other requests.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#execution-limits",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/enforced-data-contract",
+          "topic": "data",
+          "statement": "Enforces the data contract an artifact declares, including required fields, unique values and references between records. A new version whose contract the stored records do not satisfy is refused, and the previous version stays usable.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#enforced-data-contract",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/data-migrations",
+          "topic": "data",
+          "statement": "Runs the data migrations an artifact lists once each and commits them together with the new contract. If a migration fails, nothing is changed and the previous version keeps working.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#data-migrations",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/atomic-idempotent-mutations",
+          "topic": "data",
+          "statement": "Commits all of a mutation's data writes together or none of them. A mutation retried with the same idempotency key is applied once per caller, including after a restart.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#atomic-idempotent-mutations",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/roles-and-sessions",
+          "topic": "access-control",
+          "statement": "Checks access from the roles an artifact declares before application code runs. Role changes, revoked sessions and disabled users take effect on the next request.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#roles-and-sessions",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/backup-and-restore",
+          "topic": "operations",
+          "statement": "Exports a consistent backup while the application is running and restores it into an empty state directory. A backup that was altered or truncated is refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#backup-and-restore",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/mcp-endpoint",
+          "topic": "mcp",
+          "statement": "A running artifact serves its published capabilities as MCP tools at /mcp. Calls use the same sessions and roles as the application, and requests with an invalid or revoked token are refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#mcp-endpoint",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/granted-network-access",
+          "topic": "network",
+          "statement": "An application can make outbound HTTPS requests only to destinations that its manifest declares and the operator has granted. The host adds the credential for a destination itself and removes it from responses the application sees.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#granted-network-access",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/built-in-services",
+          "topic": "services",
+          "statement": "Gives applications files, notifications, configuration and background jobs through AppPort Services, stored with the application's data and checked against the calling user's roles.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appboundry/#built-in-services",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/managed-feltdb-backend",
+          "topic": "storage",
+          "statement": "The same artifact can store its data in a local directory or in a Managed FeltDB environment chosen by configuration. The managed path is tested against a FeltDB server, not the live managed service.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/appboundry/#managed-feltdb-backend",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/share-local-application",
+          "topic": "connectivity",
+          "statement": "The connect command shares an HTTP application running on localhost through an AppBoundry edge over an outbound connection, and shares can be revoked or expire. The edge in the repository is a single-node development edge.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/appboundry/#share-local-application",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/portal-deploy-commands",
+          "topic": "deployment",
+          "statement": "The command line includes login, deploy, status and rollback for sending an artifact to an AppBoundry portal. A portal runs customer applications only if its operator has enabled that.",
+          "status": "implemented",
+          "url": "https://www.boundry.company/products/appboundry/#portal-deploy-commands",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "id": "boundry:appboundry/webassembly-artifacts-only",
+          "statement": "The application code in an artifact must be a WebAssembly module with no imports. An existing Node.js or Python server cannot be run as an artifact without being ported or compiled first.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/no-tls-termination",
+          "statement": "The host does not serve TLS itself. In production it must run behind a proxy that terminates TLS, because session tokens travel as bearer headers.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/single-process",
+          "statement": "Each installation is served by one running process. There is no built-in way to spread one installation across several hosts.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/no-webhook-delivery",
+          "statement": "The artifact host records webhook events but does not deliver them, and it does not provide API keys or schedules to applications.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/appboundry on npm",
+              "url": "https://www.npmjs.com/package/@appport/appboundry"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appboundry/backups-unencrypted",
+          "statement": "Backups are full, unencrypted snapshots held in memory while they are written or restored. Incremental backups, retention and scheduling are not included.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appboundry/no-built-in-sign-up",
+          "statement": "The host has no password sign-up or sign-in of its own. An operator creates users and issues their sessions unless an external identity issuer is configured.",
+          "evidence": []
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "Kubernetes",
+          "when": "You run existing containers in any language, or need to spread one application across many machines."
+        },
+        {
+          "name": "Cloudflare Workers",
+          "when": "You want functions hosted for you in many locations and do not need to run them on your own server."
+        },
+        {
+          "name": "Spin",
+          "when": "You want to build WebAssembly services from WASI components in several languages without a bundled database and user model."
+        },
+        {
+          "name": "ngrok",
+          "when": "You only need a public URL for a local HTTP server, with a hosted edge."
+        }
+      ],
+      "worksWith": [
+        {
+          "id": "boundry:feltdb",
+          "how": "Deployment state and lifecycle records."
+        },
+        {
+          "id": "boundry:authboundry",
+          "how": "Authority over deployment and execution."
+        },
+        {
+          "id": "boundry:resolver",
+          "how": "Dependencies are resolved at runtime."
+        },
+        {
+          "id": "boundry:appport",
+          "how": "Running applications expose capabilities."
+        },
+        {
+          "id": "boundry:feltkit",
+          "how": "Developer workflows build, verify, package and deploy artifacts."
+        }
+      ],
+      "usableAlone": [
+        "An application can be packaged and deployed through AppBoundry without being developed in FeltKit.",
+        "AppBoundry does not require a particular development framework or source repository. That is a deliberate architectural choice."
+      ]
+    },
+    {
+      "id": "boundry:authboundry",
+      "name": "AuthBoundry",
+      "kind": "product",
+      "category": "Authority and delegation",
+      "status": "in-development",
+      "summary": "Authority and delegation for people and agents: policy evaluation, delegated authority and permission enforcement at system boundaries.",
+      "page": "https://www.boundry.company/products/authboundry/",
+      "website": "https://www.authboundry.com",
+      "audience": [
+        "Developers who let AI agents or services act on behalf of a person and need that authority to be limited, revocable and recorded",
+        "Backend teams that want authorization decisions made in one place on the server instead of in each handler",
+        "Teams with an existing login who want to add authorization and delegation without replacing it at once"
+      ],
+      "problems": [
+        "How do I let an AI agent act on behalf of a user without giving it all of the user's permissions?",
+        "How do I revoke an AI agent's delegated access so its next request is denied?",
+        "How do I check permissions on the server before an API call or agent tool runs, and fail closed?",
+        "How do I record why an action was allowed or denied, and who it was done for?",
+        "How do I keep a provider credential away from code until the action that needs it is authorized?",
+        "How do I add authorization and delegation to an application that already has its own authentication?"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@authboundry/core",
+          "purpose": "The authority boundary for an application",
+          "url": "https://www.npmjs.com/package/@authboundry/core"
+        },
+        {
+          "registry": "npm",
+          "name": "@authboundry/bridge",
+          "purpose": "Authority bridge for existing applications",
+          "url": "https://www.npmjs.com/package/@authboundry/bridge"
+        }
+      ],
+      "install": "npm install @authboundry/core",
+      "onboarding": [
+        "npm install @authboundry/core",
+        "npx authboundry init",
+        "npx authboundry studio",
+        "npx authboundry status",
+        "npx authboundry inspect app.auth"
+      ],
+      "requirements": [
+        "Node.js 24 or newer; the native command-line tool runs on Linux and macOS (x64 and arm64)",
+        "A check credential, kept on the server and bound to one application, to ask for authorization decisions (AUTHBOUNDRY_CHECK_CREDENTIAL, with AUTHBOUNDRY_URL)",
+        "A separate control credential or an owner session to change policies, delegations and application contracts (AUTHBOUNDRY_CONTROL_CREDENTIAL)",
+        "An agent credential for an agent that proves its own identity on a decision",
+        "An encryption key for provider credential custody, only if that feature is used (AUTHBOUNDRY_CREDENTIAL_KEY)",
+        "@appport/core as an optional peer dependency, only for the AppPort integration"
+      ],
+      "capabilities": [
+        {
+          "id": "boundry:authboundry/default-deny",
+          "topic": "authorization",
+          "statement": "An action that no policy explicitly allows for the principal is denied.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#default-deny",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.authboundry.com/docs/authorization",
+              "url": "https://www.authboundry.com/docs/authorization"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/delegation-bounded",
+          "topic": "delegation",
+          "statement": "A delegation cannot give an agent authority that the delegating principal does not have.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#delegation-bounded",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/delegation-revocation",
+          "topic": "delegation",
+          "statement": "Revoking a delegation takes effect on the next decision: the agent no longer has the authority it was lent.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#delegation-revocation",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/delegation-expiry",
+          "topic": "delegation",
+          "statement": "A delegation can have an expiry time, after which it no longer grants authority.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#delegation-expiry",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/explicit-on-behalf-of",
+          "topic": "delegation",
+          "statement": "An agent uses delegated authority only when the request names the person it acts for; without that, no delegation is applied.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#explicit-on-behalf-of",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/server-sdk-fail-closed",
+          "topic": "enforcement",
+          "statement": "The server SDK runs the protected operation only after an explicit allow. If the decision is a denial, an error or a timeout, the operation does not run.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#server-sdk-fail-closed",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.authboundry.com/security",
+              "url": "https://www.authboundry.com/security"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/check-credential-scope",
+          "topic": "enforcement",
+          "statement": "An application server asks for decisions with a check credential that is bound to one application, can be revoked, and cannot grant authority.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#check-credential-scope",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/decision-evidence",
+          "topic": "audit",
+          "statement": "Enforcement decisions are recorded with the principal, capability, caller, resource and authority revision. If the record cannot be written, the request is denied.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#decision-evidence",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/tenant-isolation",
+          "topic": "tenancy",
+          "statement": "Authority is scoped to a tenant for both people and agents: a grant in one tenant does not apply in another.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#tenant-isolation",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/agent-credential-rotation",
+          "topic": "agent identity",
+          "statement": "Agent credentials expire and are replaced on renewal. Presenting a credential that has already been replaced revokes the whole credential family.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#agent-credential-rotation",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/provider-credential-custody",
+          "topic": "credentials",
+          "statement": "A provider credential held in AuthBoundry custody is released to the calling server only after the action is allowed. The only ready-made provider adapter is for webhooks.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#provider-credential-custody",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/embedded-or-standalone",
+          "topic": "deployment",
+          "statement": "AuthBoundry can run embedded in an application or as a standalone server, and both give the same decisions for the same authority.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#embedded-or-standalone",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/appport-enforcement",
+          "topic": "integration",
+          "statement": "For AppPort applications, AuthBoundry can act as the authorizer: a denied capability call does not reach its handler, and a production start without the AuthBoundry authorizer is refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#appport-enforcement",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/bridge-existing-auth",
+          "topic": "migration",
+          "statement": "The @authboundry/bridge package maps an application's existing verified login to AuthBoundry identity. It ignores raw identity headers and fails closed when there is no verified login.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/authboundry/#bridge-existing-auth",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/bridge on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/bridge"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "id": "boundry:authboundry/no-enterprise-sso",
+          "statement": "This release does not provide production implementations of SAML, SCIM, MFA or passkeys, nor PostgreSQL or Redis storage.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/development-mechanisms",
+          "statement": "The README describes the local identity, storage, session-id and proxy signature mechanisms as being for development.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/no-windows-binaries",
+          "statement": "The packaged command-line tool supports Linux and macOS on x64 and arm64. Windows native binaries are not included.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@authboundry/core on npm",
+              "url": "https://www.npmjs.com/package/@authboundry/core"
+            }
+          ]
+        },
+        {
+          "id": "boundry:authboundry/gateway-route-access-only",
+          "statement": "The gateway mode controls access to routes, not individual effects: a route that is not listed needs a signed-in caller but no specific capability.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/application-names-resource",
+          "statement": "AuthBoundry does not proxy databases or know which organization a record belongs to. It decides on the resource the application names, and the application must load the record under its own rules.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:authboundry/no-third-party-audit",
+          "statement": "AuthBoundry is under active development and has not had a formal third-party security audit.",
+          "evidence": [
+            {
+              "type": "url",
+              "label": "www.authboundry.com/security",
+              "url": "https://www.authboundry.com/security"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "OpenFGA or SpiceDB",
+          "when": "You need relationship-based access over large numbers of individual objects, such as document sharing."
+        },
+        {
+          "name": "Open Policy Agent or Cedar",
+          "when": "You want a general policy language evaluated next to your services and will build identity, delegation and audit records yourself."
+        },
+        {
+          "name": "Auth0, Clerk or Keycloak",
+          "when": "The main need is sign-in, single sign-on (including SAML and SCIM), MFA and user management."
+        }
+      ],
+      "worksWith": [
+        {
+          "id": "boundry:appport",
+          "how": "Governs capability invocation."
+        },
+        {
+          "id": "boundry:feltdb",
+          "how": "Protects access to durable state."
+        },
+        {
+          "id": "boundry:appboundry",
+          "how": "Governs deployment and execution operations."
+        }
+      ],
+      "usableAlone": [
+        "AuthBoundry can govern access to an application or service that does not use FeltKit.",
+        "It is a distinct authority system, not something embedded into every application's business logic."
+      ]
+    },
+    {
+      "id": "boundry:appport-services",
+      "name": "AppPort Services",
+      "kind": "component",
+      "partOf": "boundry:appport",
+      "category": "Reusable functionality",
+      "status": null,
+      "summary": "Provide reusable functionality that applications would otherwise repeatedly implement, integrate and maintain.",
+      "page": "https://www.boundry.company/products/appport-services/",
+      "website": null,
+      "audience": [
+        "Node.js developers who need API keys, webhooks, background jobs and notifications inside their own application",
+        "Teams that want these features stored with the application's data instead of in separate services",
+        "Developers building multi-tenant applications who need every background effect authorized and recorded"
+      ],
+      "problems": [
+        "How do I issue, rotate and revoke API keys for my customers without storing them in plain text?",
+        "How do I send signed webhooks with retries from a Node.js application?",
+        "How do I stop customer-supplied webhook URLs from reaching my internal network?",
+        "How do I run durable background jobs and recurring schedules in Node.js without running Redis?",
+        "How do I verify incoming webhook signatures and reject replays?",
+        "How do I create a job or webhook in the same transaction as my application's data?"
+      ],
+      "packages": [],
+      "install": null,
+      "onboarding": [
+        "npx create-appport my-app",
+        "cd my-app",
+        "npm run dev",
+        "npm install @appport/runtime",
+        "npx @appport/runtime init",
+        "npx @appport/runtime init --use api,webhooks,jobs",
+        "npx @appport/services init",
+        "npx @appport/services serve"
+      ],
+      "requirements": [
+        "Node.js 26 or later and @feltdb/core >=0.16.1 <1.0.0 as a peer dependency",
+        "An authorizer supplied by the application; without one, effects are refused",
+        "A permission per capability, for example apikeys.read, apikeys.create, apikeys.revoke, jobs.create, webhooks.emit and files.write",
+        "Credential custody supplied by the host, for webhook signing secrets and provider credentials",
+        "Management requests authenticate with an AppPort API key; the standalone management host listens on 127.0.0.1:4100 by default"
+      ],
+      "capabilities": [
+        {
+          "id": "boundry:appport-services/api-keys",
+          "topic": "api-keys",
+          "statement": "Issues tenant-scoped API keys. The secret is returned once, at creation, and only a scrypt hash is stored. Unknown, revoked and expired keys are refused, and keys survive a restart.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#api-keys",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/api-key-rotation-and-restrictions",
+          "topic": "api-keys",
+          "statement": "API keys can be rotated with an overlap window during which the old key still works, and restricted to named capabilities and resources. A restriction only narrows what a key may do; it never grants access.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#api-key-rotation-and-restrictions",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/outbound-webhooks",
+          "topic": "webhooks",
+          "statement": "Sends webhooks as HTTP POST requests signed with HMAC-SHA256, records each delivery, retries server errors with backoff, and marks a delivery failed after a maximum number of attempts.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#outbound-webhooks",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/webhook-destination-policy",
+          "topic": "security",
+          "statement": "Refuses webhook destinations on private, loopback, link-local and cloud metadata addresses, and never follows redirects when delivering.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#webhook-destination-policy",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/inbound-webhooks",
+          "topic": "webhooks",
+          "statement": "Verifies the signature and timestamp of incoming webhooks before the application's handler runs, and rejects a replayed event, including after the process restarts.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#inbound-webhooks",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appport-services/durable-jobs",
+          "topic": "jobs",
+          "statement": "Stores background jobs durably and lets a worker claim each job for a limited lease. Jobs survive a restart, and another worker takes over a job whose lease expired.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#durable-jobs",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/recurring-schedules",
+          "topic": "jobs",
+          "statement": "Creates jobs on a recurring interval. When two processes handle the same due schedule, one job is created for that tick.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#recurring-schedules",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/notifications",
+          "topic": "notifications",
+          "statement": "Stores notifications with a separate delivery record for each channel. They survive a restart, and creating one twice for the same source event yields a single notification.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#notifications",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/files",
+          "topic": "files",
+          "statement": "Stores files with per-tenant quotas, retention and resumable uploads, in the application's FeltDB instance by default. An S3-compatible store can be used instead; that path is tested against a simulated S3 server, not a live one.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/appport-services/#files",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appport-services/configuration-transfer",
+          "topic": "configuration",
+          "statement": "Exports non-secret configuration as a versioned document and imports it into another environment, with a dry run first. Secret values are never exported; the import lists the secrets the target still needs.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#configuration-transfer",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/authorized-effects",
+          "topic": "authorization",
+          "statement": "Every effect is authorized before it happens, by an authorizer the application supplies. With no authorizer configured, effects are refused; when a request is denied, no credential is resolved and no outside service is called.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#authorized-effects",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/effect-evidence",
+          "topic": "audit",
+          "statement": "Records evidence for each consequential effect in the application's database. The records contain no secrets and survive a restart.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#effect-evidence",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/atomic-with-application-data",
+          "topic": "transactions",
+          "statement": "When it shares the application's FeltDB instance, an application record, a webhook event and a job can be committed in one transaction.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/appport-services/#atomic-with-application-data",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/provider-integrations",
+          "topic": "integrations",
+          "statement": "Provider packages exist for Slack, Google Calendar, Microsoft Calendar, Stripe and Prodigi, with OAuth or API-key connections. They are tested against simulated providers, not the live services.",
+          "status": "partial",
+          "url": "https://www.boundry.company/products/appport-services/#provider-integrations",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "id": "boundry:appport-services/authorizer-required",
+          "statement": "It does not decide who is allowed to do what. The application must authenticate callers and supply an authorizer, such as AuthBoundry, or effects are refused.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/no-secret-store",
+          "statement": "It ships no secret store. Webhook signing secrets and provider credentials must come from credential custody that the host application provides.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/at-least-once",
+          "statement": "Webhooks are delivered at least once, and a job whose lease expires can run again. Receivers and job handlers must tolerate duplicates.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/message-transports-are-adapters",
+          "statement": "It does not send email, mobile push or SMS by itself. The application registers an adapter for each of those channels.",
+          "evidence": [
+            {
+              "type": "npm",
+              "label": "@appport/services on npm",
+              "url": "https://www.npmjs.com/package/@appport/services"
+            }
+          ]
+        },
+        {
+          "id": "boundry:appport-services/default-file-store-is-small",
+          "statement": "The default file store is meant for trials and small files, because FeltDB keeps its records in memory. Larger files need an S3-compatible object store.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:appport-services/no-model-inference",
+          "statement": "The intelligence service stores and validates a model provider's configuration. It does not run chat generations; another component of the application does.",
+          "evidence": []
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "BullMQ",
+          "when": "You already run Redis and need only a job queue."
+        },
+        {
+          "name": "Temporal",
+          "when": "You need long-running, multi-step workflows with durable execution, or workers in several languages."
+        },
+        {
+          "name": "Svix",
+          "when": "You need a dedicated webhook sending service with a portal where your customers manage their endpoints."
+        },
+        {
+          "name": "Novu",
+          "when": "Notifications are the main need and you want ready-made email, SMS and push providers."
+        }
+      ],
+      "worksWith": [
+        {
+          "id": "boundry:appport",
+          "how": "Services become discoverable and invocable capabilities."
+        },
+        {
+          "id": "boundry:authboundry",
+          "how": "Access and authority are constrained."
+        },
+        {
+          "id": "boundry:feltdb",
+          "how": "Durable service state and records."
+        },
+        {
+          "id": "boundry:resolver",
+          "how": "Service dependencies and endpoints can change without rebuilding applications."
+        },
+        {
+          "id": "boundry:feltkit",
+          "how": "Services are available as part of the developer experience."
+        }
+      ],
+      "usableAlone": [
+        "Applications can consume services without adopting the whole FeltKit development experience.",
+        "Each service can be used through its own contract and integration boundary."
+      ]
+    },
+    {
+      "id": "boundry:resolver",
+      "name": "Resolver",
+      "kind": "component",
+      "category": "Runtime resolution",
+      "status": null,
+      "summary": "Resolve logical references into their current operational targets.",
+      "page": "https://www.boundry.company/products/resolver/",
+      "website": null,
+      "audience": [
+        "Teams that want to change a model, provider, key or endpoint without redeploying the applications that use it",
+        "Platform engineers who need revisions, rollback and access rules for runtime configuration",
+        "Developers of agent systems who need an agent address checked against an expected contract"
+      ],
+      "problems": [
+        "How do I switch an application to another LLM model or provider without redeploying it?",
+        "How do I change an API key that running applications use without restarting them?",
+        "How do I send a percentage of users to a new model or endpoint and keep each user on the same one?",
+        "How do I roll back a runtime configuration change and see who made it and why?",
+        "How do I fail over between several providers or endpoints in order?"
+      ],
+      "packages": [
+        {
+          "registry": "npm",
+          "name": "@appport/resolver",
+          "purpose": "The resolver host and the resolver command line",
+          "url": "https://www.npmjs.com/package/@appport/resolver"
+        }
+      ],
+      "install": "npm install @appport/resolver",
+      "onboarding": [
+        "npm install @appport/resolver @appport/resolver-client",
+        "npx resolver init --tenant acme          # prints the first admin API key once",
+        "npx resolver serve --port 4300           # keeps state, keys and the vault in ./.resolver",
+        "export RESOLVER_URL=http://127.0.0.1:4300 RESOLVER_API_KEY=<admin key>"
+      ],
+      "requirements": [
+        "An API key issued by the Resolver for every call; the first administrator key is printed once by resolver init",
+        "Grants on a reference pattern: read, reveal (to get secret material), write or admin",
+        "Node.js 22.13 or newer",
+        "In production, a vault key and a verifier key held by the operator (RESOLVER_VAULT_KEY, RESOLVER_VERIFIER_KEY)",
+        "In production, an allowed list of origins before agent references can be bound (RESOLVER_OUTBOUND_ORIGINS)"
+      ],
+      "capabilities": [
+        {
+          "id": "boundry:resolver/reference-kinds",
+          "topic": "references",
+          "statement": "A reference such as ref://prod/chat/model points to one of five kinds of target: a value, a secret, a model, an endpoint or an agent.",
+          "status": "implemented",
+          "url": "https://www.boundry.company/products/resolver/#reference-kinds",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/live-retarget",
+          "topic": "live updates",
+          "statement": "When the target of a reference changes (model, provider or credential), a running application that uses the client gets the new target without a restart.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#live-retarget",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/pin-revision",
+          "topic": "revisions",
+          "statement": "A client can pin a reference to an exact revision and keeps getting that revision after the reference changes.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#pin-revision",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/weighted-targets",
+          "topic": "traffic steering",
+          "statement": "A reference can split traffic between targets by weight. The same key, such as a user id, keeps getting the same target while the weights are unchanged.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#weighted-targets",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/failover-targets",
+          "topic": "traffic steering",
+          "statement": "A reference can hold an ordered failover list, and the client tries each target in order until one succeeds.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#failover-targets",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/grants-deny-by-default",
+          "topic": "access control",
+          "statement": "Access is denied unless a grant allows it, and a caller that may not read a reference cannot tell whether it exists.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#grants-deny-by-default",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/secret-material-separate",
+          "topic": "secrets",
+          "statement": "Secret material is kept encrypted in a vault, apart from reference state and history. Returning it needs a separate reveal grant, and every reveal is recorded.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#secret-material-separate",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/revision-history-rollback",
+          "topic": "revisions",
+          "statement": "Each change is a new revision with its actor and reason. A rollback restores an earlier binding as a new revision, and a write based on an out-of-date revision is refused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#revision-history-rollback",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/revocation",
+          "topic": "revocation",
+          "statement": "A revoked reference stops resolving for running clients, pinned or not, and its name is never reused.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#revocation",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/agent-contract-pin",
+          "topic": "agents",
+          "statement": "An agent reference can pin capability contract digests; an agent whose served contract differs from the pin is refused before any consumer sees it.",
+          "status": "tested",
+          "url": "https://www.boundry.company/products/resolver/#agent-contract-pin",
+          "evidence": []
+        }
+      ],
+      "limitations": [
+        {
+          "id": "boundry:resolver/self-hosted-only",
+          "statement": "You run the Resolver service yourself; the documentation offers no hosted service.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/history-not-tamper-evident",
+          "statement": "The change history is not tamper-evident: rows are written once, but nothing signs or chains them.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/client-side-steering",
+          "statement": "Traffic weights are applied in the client. They steer traffic but do not authorize it, so a client that ignores them can choose any target it may read.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/no-groups-or-roles",
+          "statement": "Grants are given to individual API keys; there is no group or role layer yet.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/superseded-secrets-kept",
+          "statement": "Changing a secret does not destroy its earlier versions, so pinned revisions keep working. Only revoking the reference destroys the material.",
+          "evidence": []
+        },
+        {
+          "id": "boundry:resolver/no-kms-included",
+          "statement": "The vault is a directory on disk. A custody backed by a key management service can be plugged in, but none is shipped or tested.",
+          "evidence": []
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "HashiCorp Vault or AWS Secrets Manager",
+          "when": "You only need secrets, or need short-lived generated credentials or hardware-backed key management."
+        },
+        {
+          "name": "LaunchDarkly or Unleash",
+          "when": "You need feature flags with audience targeting, experiments and a product-team interface."
+        },
+        {
+          "name": "Consul or etcd",
+          "when": "You need service discovery with health checks, or a general key-value store for infrastructure."
+        }
+      ],
+      "worksWith": [
+        {
+          "id": "boundry:appboundry",
+          "how": "Resolves dependencies when applications execute."
+        },
+        {
+          "id": "boundry:appport",
+          "how": "Resolver is itself an AppPort host; capabilities can use resolved dependencies."
+        },
+        {
+          "id": "boundry:appport-services",
+          "how": "Uses AppPort Services for API keys and principals, and resolves service endpoints and configurations."
+        },
+        {
+          "id": "boundry:feltdb",
+          "how": "Stores references, revisions and grants on FeltDB."
+        }
+      ],
+      "usableAlone": [
+        "Resolver can manage changing dependencies for applications outside FeltKit and AppBoundry.",
+        "It is useful anywhere software needs stable references to replaceable infrastructure."
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "title": "Agent state that survives a crash, and what that means",
+      "url": "https://www.boundry.company/guides/agent-state-that-survives-a-crash/",
+      "description": "A killed process, a reboot and a power cut are different tests for an agent's state. What to save at each step, a run that survives kill -9, and what it does not prove.",
+      "products": [
+        "boundry:feltdb"
+      ],
+      "published": "2026-12-25"
+    },
+    {
+      "title": "When you can't tell whether an agent's tool call worked",
+      "url": "https://www.boundry.company/guides/agent-tool-call-unknown-outcome/",
+      "description": "A tool call that is cut off may have worked. How to record it, retry it and settle it so an agent never pays, sends or books twice.",
+      "products": [
+        "boundry:feltdb",
+        "boundry:appport"
+      ],
+      "published": "2026-12-25"
+    },
+    {
+      "title": "Two agents, one job: claiming work without a lock server",
+      "url": "https://www.boundry.company/guides/claim-work-without-a-lock-server/",
+      "description": "How several workers or agents share one queue so that each job is taken by exactly one of them, using a version check on the record instead of a lock.",
+      "products": [
+        "boundry:feltdb"
+      ],
+      "published": "2026-12-25"
+    },
+    {
+      "title": "One permission check for your app and its MCP tools",
+      "url": "https://www.boundry.company/guides/one-permission-check-for-app-and-mcp/",
+      "description": "Expose application functions to agents as MCP tools without a second set of permission rules, and without letting tool arguments decide who the caller is.",
+      "products": [
+        "boundry:appport",
+        "boundry:feltkit"
+      ],
+      "published": "2026-12-25"
+    }
+  ]
+}

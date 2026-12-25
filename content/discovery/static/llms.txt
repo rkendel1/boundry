@@ -1,0 +1,34 @@
+# Boundry
+
+> Boundry builds infrastructure for applications that people and AI agents both use and operate: FeltDB for application state, AppPort for capabilities and operational services, and FeltKit, the integrated product built on them.
+
+Every capability statement on the product pages was checked against code, tests or published documentation. "Tested" means an automated test exercises it, not that a production deployment was independently verified. Limits are listed beside capabilities.
+
+## Products
+
+- [FeltKit](https://www.boundry.company/products/feltkit.md): Product one: a preassembled application stack that agents can operate, built on FeltDB and AppPort. Go from zero to a deployed application in minutes, with a studio to configure and maintain it, not just develop it. Status: Preview.
+- [FeltDB](https://www.boundry.company/products/feltdb.md): Durable state for applications and agents: atomic transactions, safe concurrency and reactive collections, with one API from the browser to Managed FeltDB, so application code does not change when the deployment does. Status: Preview.
+- [AppPort](https://www.boundry.company/products/appport.md): Capabilities as contracts: discoverable, governed and reusable across applications, agents and technologies, together with the operational services applications need: files, notifications, configuration, jobs and webhooks. Status: Preview.
+- [AppBoundry](https://www.boundry.company/products/appboundry.md): Runs portable application artifacts inside a controlled boundary, reaching state and capabilities only through controlled interfaces. Status: In development.
+- [AuthBoundry](https://www.boundry.company/products/authboundry.md): Authority and delegation for people and agents: policy evaluation, delegated authority and permission enforcement at system boundaries. Status: In development.
+
+## Components
+
+- [AppPort Services](https://www.boundry.company/products/appport-services.md): Provide reusable functionality that applications would otherwise repeatedly implement, integrate and maintain.
+- [Resolver](https://www.boundry.company/products/resolver.md): Resolve logical references into their current operational targets.
+
+## Guides
+
+- [Agent state that survives a crash, and what that means](https://www.boundry.company/guides/agent-state-that-survives-a-crash.md): A killed process, a reboot and a power cut are different tests for an agent's state. What to save at each step, a run that survives kill -9, and what it does not prove.
+- [When you can't tell whether an agent's tool call worked](https://www.boundry.company/guides/agent-tool-call-unknown-outcome.md): A tool call that is cut off may have worked. How to record it, retry it and settle it so an agent never pays, sends or books twice.
+- [Two agents, one job: claiming work without a lock server](https://www.boundry.company/guides/claim-work-without-a-lock-server.md): How several workers or agents share one queue so that each job is taken by exactly one of them, using a version check on the record instead of a lock.
+- [One permission check for your app and its MCP tools](https://www.boundry.company/guides/one-permission-check-for-app-and-mcp.md): Expose application functions to agents as MCP tools without a second set of permission rules, and without letting tool arguments decide who the caller is.
+
+## Machine-readable
+
+- [Product catalog (JSON)](https://www.boundry.company/catalog.json): products, capabilities with status and evidence, limits, packages, requirements, relationships, stable identifiers
+
+## Optional
+
+- [Stack map](https://www.boundry.company/stack/): how the products compose and where their boundaries are
+- [Contact](https://www.boundry.company/contact/): commercial, partnership and technical inquiries

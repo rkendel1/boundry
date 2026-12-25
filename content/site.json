@@ -2,7 +2,7 @@
   "_readme": "Company-level settings. contact.email is used for every mailto link on the site — confirm it before launch.",
   "name": "Boundry",
   "domain": "boundry.company",
-  "origin": "https://boundry.company",
+  "origin": "https://www.boundry.company",
   "tagline": "Infrastructure for applications and agents.",
   "description": "Boundry builds infrastructure for applications that people and AI agents both use and operate: FeltDB for application state, AppPort for capabilities and operational services, and FeltKit, the integrated product built on them.",
   "video": {
