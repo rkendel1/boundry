@@ -71,6 +71,15 @@ for (const file of stackPages) {
   if (!html.includes('class="stack-breadcrumbs"')) failures.push(`${page}: stack map breadcrumbs`);
   if (!html.includes(`<a href="${page}" aria-current="page">`)) failures.push(`${page}: not marked current in the stack map navigation`);
 }
+// The generated product pages describe the products this repository publishes, under the names it gives them.
+const catalog = JSON.parse(readFileSync(join(dist, "catalog.json"), "utf8"));
+for (const p of products) {
+  const c = catalog.products.find((x) => x.id === `boundry:${p.id}`);
+  if (!c) failures.push(`content/discovery: no product page for ${p.name}; regenerate it in rkendel1/disco`);
+  else if (c.name !== p.name || c.summary !== p.summary || c.status !== (p.status ?? null)) failures.push(`content/discovery: ${p.name} changed in content/products.json; regenerate it in rkendel1/disco`);
+}
+const { origin } = JSON.parse(readFileSync(join(root, "content/site.json"), "utf8"));
+if (!catalog.company.url.startsWith(origin)) failures.push(`content/discovery is written for ${catalog.company.url}, not ${origin}`);
 if (failures.length) {
   console.error(`Site check failed:\n  ${failures.join("\n  ")}`);
   process.exit(1);

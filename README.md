@@ -25,7 +25,7 @@ The config also:
 - sets `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY` and `Permissions-Policy` headers;
 - caches `styles.css` for a year (pages reference it with a content-hash query, so changes bust the cache).
 
-Add `boundry.company` (and `www.boundry.company` redirecting to it) under Project → Settings → Domains.
+`www.boundry.company` is the canonical host (`content/site.json → origin`): production redirects `boundry.company` to it, so canonical URLs and the sitemap must name it too. To make the bare domain canonical instead, change the redirect under Project → Settings → Domains and `origin` together.
 
 ## Where things live
 
@@ -55,6 +55,10 @@ The build fails on missing fields, duplicate ids, non-https URLs, unknown status
 ## Stack map
 
 `/stack/` is organized as three maps: the **product map** (a page per component, plus the agent and evidence layer), the **composition map** (lifecycle, worked example, composition matrix, boundaries) and the **evidence map** (known implementation position). Components that are Boundry products take their name, site, npm packages and status from `content/products.json`; Resolver, Intent, AppPort Services and Chip / FX / PAX are described only in `content/stack.json`, because they are not in the shared portfolio. Every id referenced in `stack.json` must resolve or the build fails. Resolver (`@appport/resolver`), Chip (`@appport/chip`) and FX (`@appport/fx`) list their npm packages in `stack.json`, and `src/check.mjs` checks each is linked from its stack page; PAX links to its source, `rkendel1/pax`, which ships a native `pax` executable. Chip began as Vercel's Apache-2.0 `eve` framework and is decoupled from Vercel (Vercel remains one target); the site keeps a short attribution line. Update `asOf` and each `position` when the implementation position changes; a position is not a claim of operational verification.
+
+## Product pages, guides and machine-readable catalog
+
+`content/discovery/` is generated in `rkendel1/disco` and copied here with `npm run export` in that repository. It holds the pages under `/products/` and `/guides/`, `catalog.json`, `llms.txt` and the Markdown version of each page. Do not edit it here. Every statement in it cites evidence that disco checks. When a product's name, summary or status changes in `content/products.json`, `src/check.mjs` fails until the pages are regenerated.
 
 ## Before launch — needs confirmation
 

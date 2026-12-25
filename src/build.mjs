@@ -30,6 +30,8 @@ const site = JSON.parse(readFileSync(join(root, "content/site.json"), "utf8"));
 const NPM_NAME = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
 const { products } = JSON.parse(readFileSync(join(root, "content/products.json"), "utf8"));
 const stack = JSON.parse(readFileSync(join(root, "content/stack.json"), "utf8"));
+// Product pages, guides, catalog.json and llms.txt, generated and checked in rkendel1/disco (see README.md).
+const discovery = JSON.parse(readFileSync(join(root, "content/discovery/pages.json"), "utf8"));
 const { stackPages } = await import(pathToFileURL(join(root, "src/stack.mjs")).href);
 const YEAR = new Date().getFullYear();
 
@@ -108,12 +110,14 @@ const NAV = [
   ["/ecosystem/", "Ecosystem"],
   ["/architecture/", "Architecture"],
   ["/stack/", "Stack map"],
+  ["/products/", "Products"],
+  ["/guides/", "Guides"],
   ["/about/", "About"],
   ["/investors/", "Investors"],
   ["/contact/", "Contact"],
 ];
 
-function layout({ path, title, description, body }) {
+function layout({ path, title, description, body, jsonld: own }) {
   const fullTitle = path === "/" ? `${site.name} — ${site.tagline.replace(/\.$/, "")}` : `${title} — ${site.name}`;
   const url = site.origin + path;
   // A section's entry stays current on its subpages (e.g. /stack/feltdb/ under Stack map).
@@ -123,15 +127,18 @@ function layout({ path, title, description, body }) {
       ? `<script type="application/ld+json">${JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
+          "@id": `${site.origin}/#organization`,
           name: site.name,
-          url: site.origin,
+          url: `${site.origin}/`,
           description: site.description,
           email: site.contact.email,
           logo: `${site.origin}/boundry-mark.svg`,
           sameAs: products.filter((p) => p.url).map((p) => p.url),
           ...(site.founder && { founder: { "@type": "Person", name: site.founder.name, url: site.founder.url } }),
         })}</script>`
-      : "";
+      : own
+        ? `<script type="application/ld+json">${JSON.stringify(own).replace(/</g, "\\u003c")}</script>`
+        : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -149,7 +156,8 @@ function layout({ path, title, description, body }) {
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>${THEME_INIT_SCRIPT}</script>
+<link rel="describedby" href="/llms.txt" type="text/plain">
+${discovery.pages.some((p) => p.path === path && existsSync(join(root, "content/discovery/static", `${path.slice(0, -1)}.md`))) ? `<link rel="alternate" type="text/markdown" href="${path.slice(0, -1)}.md">\n` : ""}<script>${THEME_INIT_SCRIPT}</script>
 <link rel="stylesheet" href="/styles.css?v=${cssHash}">
 ${jsonld}
 </head>
@@ -163,7 +171,7 @@ ${shared.SiteFooter({
   tagline: site.tagline,
   year: YEAR,
   columns: [
-    { title: "Company", links: [["/ecosystem/", "Ecosystem"], ["/architecture/", "Architecture"], ["/stack/", "Stack map"], ["/about/", "About"], ["/investors/", "Investors"]].map(([href, label]) => ({ label, href })) },
+    { title: "Company", links: [["/ecosystem/", "Ecosystem"], ["/architecture/", "Architecture"], ["/stack/", "Stack map"], ["/products/", "Products"], ["/guides/", "Guides"], ["/about/", "About"], ["/investors/", "Investors"]].map(([href, label]) => ({ label, href })) },
     { title: "Contact", links: [{ label: "Contact", href: "/contact/" }, { label: site.contact.email, href: `mailto:${site.contact.email}` }] },
   ],
 })}
@@ -711,6 +719,8 @@ pages.push({
   pages.push(...result.pages);
 }
 
+pages.push(...discovery.pages);
+
 // 404
 const notFound = {
   path: "/404.html",
@@ -729,6 +739,7 @@ const notFound = {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 if (existsSync(join(root, "static"))) cpSync(join(root, "static"), out, { recursive: true });
+cpSync(join(root, "content/discovery/static"), out, { recursive: true });
 writeFileSync(join(out, "styles.css"), css);
 
 for (const pg of pages) {

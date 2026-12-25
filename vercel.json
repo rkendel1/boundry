@@ -37,6 +37,15 @@
       ]
     },
     {
+      "source": "/(products|guides)/(.*).md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/styles.css",
       "headers": [
         {
